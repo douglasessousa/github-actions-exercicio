@@ -1,0 +1,24 @@
+name: Pipeline GitHub Actions - Atividade Prática
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Comandos simples
+        run: |
+          echo "Pipeline executada com sucesso!"
+          ls -la
